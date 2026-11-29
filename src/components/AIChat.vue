@@ -317,6 +317,7 @@ function searchInReference(query: string): ReferenceResponse {
     .map((fn) => {
       const fnNameClean = fn.name.split('(')[0] || '';
       const fnNameLower = fnNameClean.toLowerCase();
+      const fnFullLower = fn.name.toLowerCase();
       const fnDescLower = fn.description.toLowerCase();
 
       // Подсчёт релевантности: сколько слов из запроса найдено
@@ -324,15 +325,19 @@ function searchInReference(query: string): ReferenceResponse {
       let matchedWords: string[] = [];
 
       queryWords.forEach((word) => {
-        const nameMatch = fnNameLower.includes(word);
-        const descMatch = fnDescLower.includes(word);
         const exactNameMatch = fnNameLower === word;
+        const nameMatch = fnNameLower.includes(word);
+        const signatureMatch = fnFullLower.includes(word);
+        const descMatch = fnDescLower.includes(word);
 
         if (exactNameMatch) {
           relevanceScore += 10; // Точное совпадение имени
           matchedWords.push(word);
         } else if (nameMatch) {
           relevanceScore += 5; // Совпадение в имени
+          matchedWords.push(word);
+        } else if (signatureMatch) {
+          relevanceScore += 4; // Совпадение в сигнатуре (например, параметр fps)
           matchedWords.push(word);
         } else if (descMatch) {
           relevanceScore += 2; // Совпадение в описании

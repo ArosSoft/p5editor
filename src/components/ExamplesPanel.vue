@@ -269,7 +269,8 @@ function loadSavedState() {
               const stepData = JSON.parse(savedStep)
               const step = steps.value.find(s => s.file === stepData.file)
               if (step) {
-                loadStep(step, true)
+                // При восстановлении состояния не подставляем демо-код без подтверждения
+                loadStep(step, true, !isDemoStep(step))
               }
             }
             
@@ -347,7 +348,8 @@ async function loadSteps(example: Example, autoSelectStep = true) {
       const stepData = JSON.parse(savedStep)
       const savedStepObj = steps.value.find(s => s.file === stepData.file)
       if (savedStepObj) {
-        await loadStep(savedStepObj, true)
+        // При восстановлении состояния не подставляем демо-код без подтверждения
+        await loadStep(savedStepObj, true, !isDemoStep(savedStepObj))
       }
     }
   } catch {
@@ -355,7 +357,7 @@ async function loadSteps(example: Example, autoSelectStep = true) {
   }
 }
 
-async function loadStep(step: Step, show = true) {
+async function loadStep(step: Step, show = true, emitDemoCode = show) {
   if (!selectedExample.value) return ''
 
   // Если это шаг "Демо", загружаем код и эмитим событие
@@ -368,7 +370,9 @@ async function loadStep(step: Step, show = true) {
 
       if (show) {
         switchToStep(step)
-        emit('loadExample', code)
+        if (emitDemoCode) {
+          emit('loadExample', code)
+        }
       }
       return code
     } catch (e) {
