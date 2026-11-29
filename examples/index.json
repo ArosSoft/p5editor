@@ -42,6 +42,22 @@
     "codePath": "/examples/02-christmas-tree/sketch.js"
   },
   {
+    "id": "02-flag-russia",
+    "title": "🚩 Флаг России",
+    "description": "От простых фигур к живой анимации",
+    "theme": "Графика",
+    "difficulty": "Средняя",
+    "tags": [
+      "флаг",
+      "анимация",
+      "циклы",
+      "синус"
+    ],
+    "icon": "🚩",
+    "color": "#0039A6",
+    "codePath": "/examples/02-flag-russia/sketch.js"
+  },
+  {
     "id": "03-magic-forest",
     "title": "🌳 Волшебный лес",
     "description": "Лес с мерцающими светлячками и луной",
