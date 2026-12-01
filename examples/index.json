@@ -215,5 +215,20 @@
     "icon": "🏓",
     "color": "#191970",
     "codePath": "/examples/13-aero/sketch.js"
+  },
+  {
+    "id": "14-fishing",
+    "title": "🎣 Рыбалка на плоту",
+    "description": "Заброс, вываживание, задания и магазин улучшений в живом океане",
+    "theme": "Игра",
+    "difficulty": "Сложная",
+    "tags": [
+      "Игра",
+      "Анимация",
+      "Управление клавиатурой"
+    ],
+    "icon": "🎣",
+    "color": "#0c4a6e",
+    "codePath": "/examples/14-fishing/sketch.js"
   }
 ]
