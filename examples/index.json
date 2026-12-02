@@ -230,5 +230,21 @@
     "icon": "🎣",
     "color": "#0c4a6e",
     "codePath": "/examples/14-fishing/sketch.js"
+  },
+  {
+    "id": "15-rocket-neural",
+    "title": "🧠 Ракета с нейросетью",
+    "description": "Маленькая нейросеть учится сажать ракету у эксперта LQR+PID: обучение в браузере, скачивание и загрузка весов",
+    "theme": "Космос",
+    "difficulty": "Тяжёлая",
+    "tags": [
+      "Нейросеть",
+      "Обучение",
+      "Автопилот",
+      "Имитация"
+    ],
+    "icon": "🧠",
+    "color": "#2b1b5a",
+    "codePath": "/examples/15-rocket-neural/sketch.js"
   }
 ]
